@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SugarLens — What's in your sip?</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js" defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"
+        defer></script>
+
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+    <header class="nav"><a class="brand" href="#top"><span class="brand-icon">✳</span> SugarLens<span>.</span></a><a
+            class="nav-link" href="#about">How it works ↗</a></header>
+    <main id="top">
+        <section class="hero">
+            <div class="hero-copy"><span class="eyebrow">✦ Converting brix reading into sugar estimate in one step!
+                </span>
+                <h1>How much sugar<br>is in your <em>sip?</em></h1>
+                <p class="subtitle">How healthy is this drink? Is it good for me?</p>
+                <p>Get to know what's in your favourite drinks. Add a photo of your drink and enter a Brix reading from
+                    your refractometer to explore estimated sugar content and make more informed beverage choices.</p><a
+                    class="jump" href="#check">Let's check your drink ↓</a>
+            </div>
+            <div class="drink-art" aria-label="Illustrations of peach juice, milk tea and strawberry fizzy soda"
+                role="img"><span class="spark s1">✦</span><span class="spark s2">✧</span><span
+                    class="spark s3">✦</span><svg viewBox="0 0 480 350" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <defs>
+                        <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                            <path d="M32 0H0V32" fill="none" stroke="#fffaf0" stroke-width="1.6" opacity=".65" />
+                        </pattern>
+                        <linearGradient id="peach" x2="0" y2="1">
+                            <stop stop-color="#fbd2ca" />
+                            <stop offset="1" stop-color="#ee9691" />
+                        </linearGradient>
+                        <linearGradient id="latte" x2="0" y2="1">
+                            <stop stop-color="#f5e0bc" />
+                            <stop offset=".55" stop-color="#c38a61" />
+                            <stop offset="1" stop-color="#a56649" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="8" y="8" width="464" height="334" rx="27" fill="url(#grid)" />
+                    <g fill="#b79070" opacity=".19">
+                        <ellipse cx="102" cy="295" rx="64" ry="13" />
+                        <ellipse cx="241" cy="306" rx="72" ry="14" />
+                        <ellipse cx="378" cy="292" rx="62" ry="12" />
+                    </g>
+                    <g stroke="#844e45" stroke-width="3" stroke-linejoin="round"
+                        transform="translate(34 52) rotate(-9 70 120)">
+                        <path
+                            d="M42 28H96L110 55Q126 73 117 94L109 111Q104 126 116 143L124 215Q124 233 108 235H31Q15 233 16 215L23 143Q34 126 28 111L20 94Q11 73 29 55Z"
+                            fill="url(#peach)" />
+                        <rect x="33" y="10" width="73" height="29" rx="9" fill="#db817b" />
+                        <path d="M43 15v17m13-17v17m13-17v17m13-17v17m13-17v17" stroke-width="1.5" />
+                        <path d="M24 153Q70 164 116 153L121 215Q69 234 19 215Z" fill="#fff2df" /><text x="70" y="179"
+                            font-size="16" font-family="Georgia" font-weight="bold" text-anchor="middle" stroke="none"
+                            fill="#914b49">PEACH</text>
+                        <path d="M70 196C50 179 39 207 57 213Q70 219 70 208Q71 219 84 213C102 207 90 179 70 196Z"
+                            fill="#f3a096" stroke-width="1.6" />
+                        <path d="M70 193q-1-14 16-14q-2 12-16 14" fill="#91a17b" stroke-width="1.5" />
+                        <path d="M38 62q-13 13-9 26m5 57-4 17" stroke="#fff8ef" stroke-width="6"
+                            stroke-linecap="round" />
+                    </g>
+                    <g transform="translate(173 27)" stroke="#785343" stroke-width="3" stroke-linejoin="round">
+                        <path d="M92 1L80 73" stroke="#94ac82" stroke-width="12" stroke-linecap="round" />
+                        <path d="M21 77H145L130 252Q128 265 115 266H53Q39 266 37 252Z" fill="url(#latte)" />
+                        <path d="M24 100Q84 117 142 100L135 163Q84 177 31 160Z" fill="#f4d4ae" opacity=".75"
+                            stroke="none" />
+                        <rect x="15" y="63" width="136" height="20" rx="9" fill="#fff5df" />
+                        <path d="M37 98l6 63" stroke="#fff8eb" stroke-width="6" stroke-linecap="round" />
+                        <g fill="#79503e" stroke="none">
+                            <circle cx="57" cy="240" r="8" />
+                            <circle cx="76" cy="249" r="9" />
+                            <circle cx="99" cy="240" r="8" />
+                            <circle cx="116" cy="251" r="7" />
+                            <circle cx="91" cy="223" r="7" />
+                            <circle cx="56" cy="222" r="6" />
+                        </g>
+                        <rect x="47" y="132" width="74" height="69" rx="16" fill="#fff3df" stroke-width="1.6" />
+                        <g fill="#eac09b" stroke-width="1.6">
+                            <circle cx="67" cy="149" r="9" />
+                            <circle cx="101" cy="149" r="9" />
+                            <ellipse cx="84" cy="162" rx="23" ry="18" />
+                        </g>
+                        <g fill="#785343" stroke="none">
+                            <circle cx="77" cy="160" r="2.3" />
+                            <circle cx="91" cy="160" r="2.3" />
+                            <ellipse cx="84" cy="168" rx="3" ry="2" />
+                        </g><text x="84" y="192" font-family="Georgia" font-size="12" text-anchor="middle" stroke="none"
+                            fill="#785343">MILK TEA</text>
+                    </g>
+                    <g transform="translate(334 92) rotate(10 51 90)" stroke="#895c52" stroke-width="2.8">
+                        <rect x="0" y="16" width="100" height="177" rx="22" fill="#efaaa0" />
+                        <ellipse cx="50" cy="22" rx="45" ry="11" fill="#e4ded0" />
+                        <ellipse cx="50" cy="20" rx="17" ry="5" fill="#a99c8d" />
+                        <path d="M47 23L58 -24Q64-51 43-47Q25-43 32-30Q39-18 54-34L68-70" fill="none" stroke="#799b83"
+                            stroke-width="8" stroke-linecap="round" />
+                        <path d="M7 76Q50 58 93 76L93 138Q50 156 7 138Z" fill="#fff0dd" /><text x="50" y="105"
+                            font-size="18" font-family="Georgia" font-weight="bold" text-anchor="middle" stroke="none"
+                            fill="#a75d56">FIZZY</text><text x="50" y="123" font-size="10" text-anchor="middle"
+                            stroke="none" fill="#a75d56">strawberry</text>
+                        <g fill="#fff9ed" stroke="none">
+                            <circle cx="20" cy="48" r="5" />
+                            <circle cx="77" cy="57" r="3" />
+                            <circle cx="28" cy="161" r="5" />
+                            <circle cx="73" cy="175" r="4" />
+                        </g>
+                    </g>
+                    <g fill="#fff9e9">
+                        <path d="M151 53l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" />
+                        <path d="M315 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" />
+                        <path d="M30 122l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" />
+                    </g>
+                    <g fill="#c67570">
+                        <path d="M435 64c-15-15-24 6 0 18 24-12 15-33 0-18z" />
+                        <path d="M150 275c-9-9-15 4 0 12 15-8 9-21 0-12z" />
+                    </g>
+                </svg><span class="art-caption">A little curiosity goes a long way ✦</span></div>
+        </section>
+        <section class="checker" id="check">
+            <div class="section-heading"><span class="eyebrow">01 / CHECK YOUR DRINK</span>
+                <h2>Spill the sugar!</h2>
+                <p>A photo, a reading, a little more awareness.</p>
+            </div>
+            <form id="drink-form">
+                <div class="photo-step">
+                    <div class="photo-copy"><span class="step-tag">STEP 1: · Meet your drink! </span>
+                        <h3>A sip of sweetness! 🧋</h3>
+                        <p>Upload a photo of your drink to help identify the beverage type.</p>
+                        <small>With the help of Google's teachable machine, this website can determine the category of
+                            your drink from a simple photo. </small>
+                    </div>
+                    <div class="upload-zone" id="upload-zone"><input id="drink-photo" type="file" accept="image/*"
+                            aria-label="Upload a drink photo"><label class="upload-label" for="drink-photo"><span
+                                class="camera-icon" aria-hidden="true">👇</span><strong>Choose a drink
+                                photo</strong><span>Tap to browse or take a photo on your phone</span><span
+                                class="upload-pill">＋ Add photo</span></label><img id="photo-preview"
+                            alt="Your uploaded beverage" hidden>
+                        <p id="photo-status" role="status" class="micro"></p><button type="button" id="remove-photo"
+                            class="remove-photo" hidden>Remove photo</button>
+                    </div>
+                </div>
+                <div class="reading-heading"><span class="step-tag">STEP 2: · A dash of science! </span>
+                    <h3>Enter your reading</h3>
+                </div>
+                <div class="fields">
+                    <div><label for="brix">Type your Brix reading here</label>
+                        <div class="input-wrap"><input id="brix" type="number" min="0" max="100" step="0.1"
+                                placeholder="e.g. 10.5" required><span>°Bx</span></div><small>Use the reading from your
+                            refractometer.</small>
+                    </div>
+                    <div><label for="volume">Drink volume <span class="optional">(optional)</span></label>
+                        <div class="input-wrap"><input id="volume" type="number" min="1" max="10000" step="0.1"
+                                placeholder="e.g. 330"><span>ml</span></div><small>Helps estimate sugar in the whole
+                            serving.</small>
+                    </div>
+                </div>
+                <button type="submit" id="submitButton">Reveal the sugar! 🍬</button>
+                <p class="micro">Note • Estimates, not medical measurements</p>
+            </form>
+        </section>
+        <section id="results" class="results" hidden aria-live="polite">
+            <div class="section-heading"><span class="eyebrow">02 / YOUR RESULTS</span>
+                <h2>A closer look at your drink...</h2>
+                <p id="notice"> A calculation based on our model.</p>
+            </div>
+            <div class="stats">
+                <article><span>Brix reading</span><strong id="out-brix">—</strong></article>
+                <article><span>Estimated sugar</span><strong id="out-sugar">—</strong><small id="out-range">Range not
+                        calibrated</small></article>
+                <article><span>Sugar-only band*</span><strong id="out-grade">—</strong><small id="out-level">—</small>
+                </article>
+            </div>
+            <div class="detail-grid">
+                <article class="detail">
+                    <h3>Possible beverage types</h3>
+                    <div id="types">
+                        <div class="prob-row">
+                            <label id="prob1-class">—</label>
+                            <span id="prob1-value">—</span>
+                        </div>
+
+                        <div class="prob-row">
+                            <label id="prob2-class">—</label>
+                            <span id="prob2-value">—</span>
+                        </div>
+
+                        <div class="prob-row">
+                            <label id="prob3-class">—</label>
+                            <span id="prob3-value">—</span>
+                        </div>
+                    </div>
+                    <p class="micro" id="certainty">Here is what our model think your drink is.</p>
+                </article>
+                <article class="detail">
+                    <h3>Your serving</h3>
+                    <p>Drink volume <strong id="out-volume">—</strong></p>
+                    <p>Total estimated sugar <strong id="out-total">—</strong></p>
+                    <h3>A little suggestion 💧:</h3>
+                    <p id="suggestion">—</p>
+                </article>
+            </div>
+            <p class="micro">*Illustrative sugar-only bands, not official Nutri-Grade. Brix also responds to non-sugar
+                dissolved solids. Sugar alone does not determine whether a drink is healthy or appropriate for health
+                management.</p>
+        </section>
+        <section id="about" class="about"><span class="eyebrow">THE SCIENCE BEHIND YOUR SIP</span>
+            <h2>Wait, how does it work? 🔎</h2>
+            <div class="steps">
+                <article><span>01</span>
+                    <h3>Measure 🫗</h3>
+                    <p>A refractometer measures how light bends through a beverage.</p>
+                </article>
+                <article><span>02</span>
+                    <h3>Analyse 🔬</h3>
+                    <p>Our model learns from experimental Brix and reference sugar data.</p>
+                </article>
+                <article><span>03</span>
+                    <h3>Interpret 📊</h3>
+                    <p>See estimated sugar levels and explore lower-sugar choices.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>Learning more about what you drink— <span>SugarLens • RDP prototype</span></footer>
+
+</body>
+
+</html>

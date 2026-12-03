@@ -1,0 +1,661 @@
+:root {
+  --ink: #243f35;
+  --muted: #617269;
+  --cream: #faf8ef;
+  --green: #dcebd9;
+  --pink: #f6dfdc;
+  --line: #d9e2d7;
+  --white: #fffefa;
+  --accent: #345e49
+}
+
+* {
+  box-sizing: border-box
+}
+
+html {
+  scroll-behavior: smooth
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: ui-rounded, 'Trebuchet MS', Arial, sans-serif;
+  line-height: 1.6
+}
+
+.nav,
+main,
+footer {
+  max-width: 1100px;
+  margin: auto;
+  padding-left: 32px;
+  padding-right: 32px
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 23px;
+  padding-bottom: 23px
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  color: var(--ink);
+  text-decoration: none
+}
+
+.brand>span:last-child {
+  color: #d67e78
+}
+
+.brand-icon {
+  display: inline-grid;
+  place-items: center;
+  background: var(--green);
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  letter-spacing: 0;
+  margin-right: 5px
+}
+
+.nav-link,
+.jump {
+  color: var(--accent);
+  font-weight: bold;
+  text-decoration: none
+}
+
+.nav-link:hover,
+.jump:hover {
+  text-decoration: underline
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 56px 0 64px
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 900;
+  color: var(--accent)
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(44px, 6vw, 76px);
+  letter-spacing: -3px;
+  line-height: 1.05;
+  margin: 20px 0
+}
+
+h1 em {
+  color: #a45957;
+  font-weight: normal
+}
+
+.subtitle {
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 12px
+}
+
+.hero-copy>p:not(.subtitle) {
+  color: var(--muted);
+  max-width: 490px
+}
+
+.jump {
+  display: inline-block;
+  margin-top: 8px
+}
+
+.drink-art {
+  background: #e4ecd9;
+  border-radius: 48% 48% 23px 23px;
+  position: relative;
+  padding: 28px 12px 20px;
+  text-align: center
+}
+
+.drink-art svg {
+  width: 100%;
+  display: block
+}
+
+.spark {
+  position: absolute;
+  color: #ad745b;
+  font-size: 30px
+}
+
+.s1 {
+  left: 8%;
+  top: 15%
+}
+
+.s2 {
+  right: 9%;
+  top: 13%
+}
+
+.s3 {
+  right: 7%;
+  bottom: 23%
+}
+
+.art-caption {
+  font-size: 12px;
+  color: var(--muted)
+}
+
+.checker,
+.results {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 35px 40px;
+  margin-bottom: 28px;
+  box-shadow: 0 12px 32px #243f3509
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 24px
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 42px);
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin: 9px 0 12px
+}
+
+.section-heading p,
+.micro,
+small,
+.about p {
+  color: var(--muted)
+}
+
+.fields,
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px
+}
+
+.optional {
+  font-weight: normal;
+  color: var(--muted)
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #f9faf6;
+  overflow: hidden
+}
+
+.input-wrap:focus-within {
+  outline: 2px solid #6d9177;
+  outline-offset: 2px
+}
+
+.input-wrap input {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 20px;
+  min-width: 0;
+  width: 100%;
+  padding: 14px 16px;
+  outline: none
+}
+
+.input-wrap span {
+  padding-right: 16px;
+  font-weight: bold;
+  color: var(--muted)
+}
+
+small {
+  display: block;
+  font-size: 12px;
+  margin-top: 6px
+}
+
+button {
+  display: block;
+  border: 0;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  border-radius: 15px;
+  padding: 14px 28px;
+  margin: 25px auto 8px;
+  min-width: 230px;
+  cursor: pointer;
+  transition: background .2s, transform .2s
+}
+
+button:hover {
+  background: #254836;
+  transform: translateY(-2px)
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #a45957;
+  outline-offset: 4px
+}
+
+.micro {
+  font-size: 12px;
+  margin: 10px 0 0
+}
+
+form>.micro {
+  text-align: center
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px
+}
+
+.stats article,
+.detail,
+.steps article {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--green)
+}
+
+.stats article:nth-child(2) {
+  background: #f9e8ce
+}
+
+.stats article:nth-child(3) {
+  background: var(--pink)
+}
+
+.stats article>span {
+  display: block;
+  font-size: 13px
+}
+
+.stats strong {
+  display: block;
+  font-size: clamp(20px, 3vw, 32px);
+  line-height: 1.25;
+  margin-top: 9px
+}
+
+.detail {
+  background: #f7f7f0
+}
+
+.detail h3,
+.steps h3 {
+  margin-bottom: 8px
+}
+
+.detail p {
+  margin-bottom: 12px
+}
+
+.detail p strong,
+.prob-row span {
+  float: right
+}
+
+.prob-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line)
+}
+
+.about {
+  padding: 45px 0
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px
+}
+
+.steps article {
+  background: #eeeede
+}
+
+.steps article>span {
+  font-weight: bold;
+  color: #a45957
+}
+
+.steps p {
+  margin-bottom: 0
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  padding-bottom: 26px;
+  font-size: 12px;
+  color: var(--muted)
+}
+
+[hidden] {
+  display: none !important
+}
+
+@media(max-width:700px) {
+
+  .nav,
+  main,
+  footer {
+    padding-left: 18px;
+    padding-right: 18px
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 25px 0 35px;
+    gap: 25px
+  }
+
+  h1 {
+    letter-spacing: -2px
+  }
+
+  .drink-art {
+    max-width: 380px;
+    width: 100%;
+    margin: auto
+  }
+
+  .checker,
+  .results {
+    padding: 24px 18px
+  }
+
+  .fields,
+  .detail-grid,
+  .steps {
+    grid-template-columns: 1fr
+  }
+
+  .stats {
+    grid-template-columns: 1fr
+  }
+
+  .nav-link {
+    font-size: 13px
+  }
+
+  footer {
+    flex-direction: column
+  }
+
+  button {
+    width: 100%;
+    min-width: 0
+  }
+}
+
+/* CafÃ© scrapbook theme, inspired by peach soda and milk-tea illustrations. */
+:root {
+  --ink: #593e35;
+  --muted: #796257;
+  --cream: #fff7e9;
+  --green: #e3e9d4;
+  --pink: #f9d8d3;
+  --line: #e7cebd;
+  --white: #fffdf6;
+  --accent: #97584c
+}
+
+body {
+  background-color: var(--cream);
+  background-image: radial-gradient(#eacbbd55 1px, transparent 1px);
+  background-size: 22px 22px
+}
+
+.brand-icon {
+  background: #f4c8bd;
+  color: #97584c
+}
+
+.hero {
+  gap: 36px
+}
+
+.hero h1 em {
+  color: #b96561
+}
+
+.drink-art {
+  background: #f4c3ad;
+  border: 1px solid #e4ac98;
+  border-radius: 36px;
+  box-shadow: 8px 9px 0 #ead8bd;
+  padding: 13px 10px 20px;
+  transform: rotate(1deg)
+}
+
+.drink-art svg {
+  max-height: 390px
+}
+
+.spark {
+  color: #fff8e9
+}
+
+.art-caption {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #795044
+}
+
+.checker,
+.results {
+  box-shadow: 5px 6px 0 #ead8bd;
+  border-radius: 30px
+}
+
+.section-heading h2 {
+  color: #95594d
+}
+
+.photo-step {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 24px;
+  align-items: center;
+  padding: 20px;
+  background: #f8e9dc;
+  border: 1px solid #ead4bf;
+  border-radius: 22px;
+  margin-bottom: 27px
+}
+
+.photo-copy h3,
+.reading-heading h3 {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  margin: 7px 0
+}
+
+.photo-copy p {
+  margin-bottom: 8px
+}
+
+.step-tag {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 900;
+  color: #96564c
+}
+
+.upload-zone {
+  position: relative;
+  min-height: 190px;
+  border: 2px dashed #c58f82;
+  background: #fffaf2;
+  border-radius: 17px;
+  padding: 12px;
+  text-align: center;
+  overflow: hidden
+}
+
+.upload-zone input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px
+}
+
+.upload-zone:focus-within {
+  outline: 3px solid #a86456;
+  outline-offset: 3px
+}
+
+.upload-label {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 8px;
+  font-size: 13px;
+  color: var(--muted)
+}
+
+.upload-label strong {
+  font-size: 16px;
+  color: var(--ink)
+}
+
+.camera-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 39px;
+  border: 2px solid #a56a5d;
+  border-radius: 12px;
+  background: #f7d4c8;
+  color: #a56a5d;
+  font-size: 26px
+}
+
+.upload-pill {
+  background: #e6e9d4;
+  color: #526246;
+  border-radius: 20px;
+  padding: 6px 18px;
+  margin-top: 5px
+}
+
+.upload-zone img {
+  display: block;
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  margin: 8px auto;
+  border-radius: 12px
+}
+
+.remove-photo {
+  min-width: 0;
+  width: auto;
+  margin: 8px auto 0;
+  padding: 7px 15px;
+  background: #f5d9cf;
+  color: #79483f;
+  font-size: 12px
+}
+
+.remove-photo:hover {
+  background: #f0c5b9
+}
+
+.reading-heading {
+  margin-bottom: 14px
+}
+
+.input-wrap {
+  background: #fffaf2
+}
+
+.input-wrap:focus-within {
+  outline-color: #ac7766
+}
+
+button:hover {
+  background: #754238
+}
+
+.steps article {
+  background: #f4e4d0
+}
+
+.steps article:nth-child(2) {
+  background: #e8ecd9
+}
+
+.steps article:nth-child(3) {
+  background: #f8ded6
+}
+
+@media(max-width:700px) {
+  .photo-step {
+    grid-template-columns: 1fr;
+    padding: 15px;
+    gap: 12px
+  }
+
+  .drink-art {
+    transform: none
+  }
+
+  .photo-copy h3,
+  .reading-heading h3 {
+    font-size: 24px
+  }
+}
