@@ -203,6 +203,7 @@
                     <h3>Your serving</h3>
                     <p>Drink volume <strong id="out-volume">—</strong></p>
                     <p>Total estimated sugar <strong id="out-total">—</strong></p>
+                    <p id="teaspoon" class="micro">—</p>
                     <h3>A little suggestion 💧:</h3>
                     <p id="suggestion">—</p>
                 </article>
@@ -230,6 +231,180 @@
         </section>
     </main>
     <footer>Learning more about what you drink— <span>SugarLens • RDP prototype</span></footer>
+
+    <!-- ===== SugarLens Loading Screen ===== -->
+
+    <div id="sip-loader" class="sip-loader" role="status" aria-live="polite" hidden>
+
+        <div class="sip-loading-card">
+
+            <h2>Brewing your results...</h2>
+
+            <div class="sip-loading-art" aria-hidden="true">
+
+                <svg viewBox="0 0 240 205" xmlns="http://www.w3.org/2000/svg">
+
+                    <defs>
+                        <linearGradient id="loadingTea" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fbd8d3" />
+                            <stop offset="100%" stop-color="#e99a9e" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Soft shadow -->
+                    <ellipse cx="120" cy="191" rx="56" ry="8" fill="#ead8bd" />
+
+                    <!-- Animated bubble tea character -->
+                    <g class="sip-character">
+
+                        <!-- Striped straw -->
+                        <g transform="rotate(17 150 58)">
+                            <rect x="144" y="9" width="15" height="67" rx="5" fill="#f2a6ab" stroke="#a86a60"
+                                stroke-width="2.5" />
+
+                            <path d="M145 20 L158 25 L158 33 L145 28Z
+                                 M145 38 L158 43 L158 51 L145 46Z
+                                 M145 56 L158 61 L158 69 L145 64Z" fill="#fff4e6" />
+                        </g>
+
+                        <!-- Pink bubble tea cup -->
+                        <path d="M64 66 L176 66 L161 174
+                             Q159 187 120 187
+                             Q81 187 79 174Z" fill="url(#loadingTea)" stroke="#97584c" stroke-width="3.2"
+                            stroke-linejoin="round" />
+
+                        <!-- Creamy milk swirls -->
+                        <path d="M67 76 Q81 68 97 77
+                             Q115 89 136 77
+                             Q155 68 173 76
+                             L171 92 Q156 84 143 94
+                             Q130 101 113 89
+                             Q102 82 91 95
+                             Q82 103 70 94Z" fill="#fff1df" opacity=".8" />
+
+                        <!-- Cup rim -->
+                        <rect x="59" y="56" width="122" height="16" rx="8" fill="#fff0e4" stroke="#97584c"
+                            stroke-width="3" />
+
+                        <!-- Cream topping -->
+                        <path d="M72 54 Q73 43 89 43
+                             Q94 27 111 31
+                             Q120 12 137 27
+                             Q150 33 149 41
+                             Q167 40 168 55Z" fill="#fff5e7" stroke="#97584c" stroke-width="2.5"
+                            stroke-linejoin="round" />
+
+                        <!-- Glass reflection -->
+                        <path d="M80 86 L86 120" stroke="#fffaf1" stroke-width="6" stroke-linecap="round"
+                            opacity=".8" />
+
+                        <!-- Small, soft sparkly eyes -->
+                        <ellipse cx="98" cy="116" rx="10.5" ry="11.5" fill="#593e35" />
+
+                        <ellipse cx="142" cy="116" rx="10.5" ry="11.5" fill="#593e35" />
+
+                        <!-- Star-shaped eye highlights -->
+                        <path class="sip-eye-shine" d="M96 107 Q98 112 103 113
+                             Q98 115 96 120
+                             Q94 115 89 113
+                             Q94 112 96 107Z" fill="#fffdf6" />
+
+                        <path class="sip-eye-shine" d="M140 107 Q142 112 147 113
+                             Q142 115 140 120
+                             Q138 115 133 113
+                             Q138 112 140 107Z" fill="#fffdf6" />
+
+                        <!-- Tiny glossy reflections -->
+                        <circle cx="102" cy="121" r="2.3" fill="#efb3b4" />
+
+                        <circle cx="146" cy="121" r="2.3" fill="#efb3b4" />
+
+                        <!-- Rosy cheeks -->
+                        <ellipse cx="91" cy="133" rx="9" ry="4.5" fill="#e88f99" />
+
+                        <ellipse cx="149" cy="133" rx="9" ry="4.5" fill="#e88f99" />
+
+                        <!-- Gentle little smile -->
+                        <path d="M112 127 Q120 137 128 127" fill="none" stroke="#593e35" stroke-width="2.5"
+                            stroke-linecap="round" />
+
+                        <!-- Tapioca pearls -->
+                        <g fill="#92635b">
+                            <circle cx="91" cy="160" r="8" />
+                            <circle cx="109" cy="174" r="8" />
+                            <circle cx="128" cy="157" r="8" />
+                            <circle cx="146" cy="172" r="8" />
+                            <circle cx="152" cy="151" r="8" />
+                            <circle cx="122" cy="177" r="7" />
+                        </g>
+
+                        <!-- Pearl highlights -->
+                        <g fill="#d9aba1">
+                            <circle cx="89" cy="157" r="2" />
+                            <circle cx="107" cy="171" r="2" />
+                            <circle cx="126" cy="154" r="2" />
+                            <circle cx="144" cy="169" r="2" />
+                            <circle cx="150" cy="148" r="2" />
+                            <circle cx="120" cy="174" r="2" />
+                        </g>
+
+                    </g>
+
+                    <!-- Floating golden sparkles -->
+                    <g class="sip-float-sparkle">
+                        <path d="M29 60 Q32 72 43 75
+                             Q32 78 29 90
+                             Q26 78 15 75
+                             Q26 72 29 60Z" fill="#e6ad77" />
+                    </g>
+
+                    <g class="sip-float-sparkle delayed">
+                        <path d="M204 96 Q207 108 218 111
+                             Q207 114 204 126
+                             Q201 114 190 111
+                             Q201 108 204 96Z" fill="#e6ad77" />
+                    </g>
+
+                    <!-- Pink sparkle -->
+                    <g class="sip-float-sparkle">
+                        <path d="M198 26 L201 34 L209 37
+                             L201 40 L198 48 L195 40
+                             L187 37 L195 34Z" fill="#d99297" />
+                    </g>
+
+                    <!-- Floating heart -->
+                    <g class="sip-float-sparkle delayed">
+                        <path d="M39 102
+                             C30 91 22 104 39 114
+                             C56 104 48 91 39 102" fill="#e7a0a5" />
+                    </g>
+
+                    <!-- Little decorative dots -->
+                    <circle cx="39" cy="132" r="4" fill="#d99297" />
+
+                    <circle cx="187" cy="72" r="3" fill="#d99297" />
+
+                </svg>
+
+            </div>
+
+            <p>A little sip of science is in progress!</p>
+
+            <div class="sip-loading-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="sip-loading-note">
+                Good things take a little thyme ♡
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===== End of Loading Screen ===== -->
 
 </body>
 

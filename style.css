@@ -659,3 +659,237 @@ button:hover {
     font-size: 24px
   }
 }
+
+/* ==================================
+   SUGARLENS — CUTE LOADING SCREEN
+   ================================== */
+
+/* Blurred background overlay */
+
+.sip-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(255, 247, 233, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.sip-loader[hidden] {
+  display: none !important;
+}
+
+/* Cream scrapbook card */
+
+.sip-loading-card {
+  position: relative;
+  box-sizing: border-box;
+  width: min(420px, 100%);
+  padding: 30px 24px 26px;
+
+  background: #fffdf6;
+  border: 1.5px solid #e7cebd;
+  border-radius: 30px;
+  box-shadow: 7px 8px 0 #ead8bd;
+
+  text-align: center;
+  color: #593e35;
+
+  animation: sipAppear 0.3s ease-out;
+}
+
+/* Large heading */
+
+.sip-loading-card h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 6vw, 32px);
+  font-weight: bold;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  color: #97584c;
+  margin: 0 0 12px;
+}
+
+/* Bubble tea illustration */
+
+.sip-loading-art {
+  width: min(230px, 100%);
+  margin: 12px auto 8px;
+}
+
+.sip-loading-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Gently bouncing bubble tea */
+
+.sip-character {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: sipBounce 2s ease-in-out infinite;
+}
+
+/* Gentle sparkly eyes */
+
+.sip-eye-shine {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sipEyeShine 2s ease-in-out infinite;
+}
+
+/* Floating stars and hearts */
+
+.sip-float-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sipTwinkle 1.8s ease-in-out infinite;
+}
+
+.sip-float-sparkle.delayed {
+  animation-delay: 0.8s;
+}
+
+/* Subtitle */
+
+.sip-loading-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #796257;
+  margin: 8px 0 18px;
+}
+
+/* Pastel loading dots */
+
+.sip-loading-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+
+.sip-loading-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d98e82;
+  animation: sipDots 1.2s ease-in-out infinite;
+}
+
+.sip-loading-dots span:nth-child(2) {
+  background: #e6b8a2;
+  animation-delay: 0.2s;
+}
+
+.sip-loading-dots span:nth-child(3) {
+  background: #b3bd9b;
+  animation-delay: 0.4s;
+}
+
+/* Little footer message */
+
+.sip-loading-note {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  color: #796257;
+}
+
+/* Prevent background scrolling */
+
+body.sip-is-loading {
+  overflow: hidden;
+}
+
+/* Card entrance animation */
+
+@keyframes sipAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Bubble tea bounce */
+
+@keyframes sipBounce {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+/* Subtle eye shimmer */
+
+@keyframes sipEyeShine {
+
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* Floating sparkles */
+
+@keyframes sipTwinkle {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translateY(0) scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.15);
+  }
+}
+
+/* Bouncing loading dots */
+
+@keyframes sipDots {
+
+  0%,
+  60%,
+  100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-7px);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .sip-loader * {
+    animation: none !important;
+  }
+}
+
+/* ===== End of Loading Screen CSS ===== */
